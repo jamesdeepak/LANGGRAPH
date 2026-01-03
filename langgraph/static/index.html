@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SKILLQUEST AI | Level Up Your Career</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body data-theme="dark">
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dimension">🌓</button>
+
+    <div class="app-container">
+        <header>
+            <h1>SKILLQUEST</h1>
+            <p id="playerSubtitle">RECRUITMENT QUEST SYSTEM</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Sidebar: Player Panel -->
+            <section class="section-card">
+                <h2 class="section-title">PLAYER CONFIG</h2>
+
+                <div class="form-group">
+                    <label>DESIRED CLASS (ROLE)</label>
+                    <input type="text" id="targetRole" placeholder="e.g. DATA WIZARD">
+                </div>
+
+                <div class="form-group">
+                    <label>SKILL SCROLL (RESUME)</label>
+                    <div class="drop-zone" id="dropZone">
+                        <p id="dropZoneText">DROP PDF SCROLL OR SCAN HERE</p>
+                        <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                    </div>
+                    <textarea id="resumeText" placeholder="OR INSCRIBE KNOWLEDGE MANUALLY..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button id="analyzeBtn" class="btn">
+                        <span>START QUEST</span>
+                        <div class="loader" id="loader"
+                            style="display:none; width: 20px; height: 20px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-left: 10px;">
+                        </div>
+                    </button>
+                    <button id="exportBtn" class="btn accent hidden">
+                        <span>JSON</span>
+                    </button>
+                    <button id="pdfBtn" class="btn accent hidden" style="border-color: #ff00ea;">
+                        <span>PDF</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Main Panel: Quest Output -->
+            <div id="questContent">
+                <!-- Initial State -->
+                <section id="welcomeMessage" class="section-card">
+                    <div style="text-align: center; padding: 2rem;">
+                        <h2
+                            style="font-family: 'Press Start 2P'; font-size: 0.9rem; color: var(--primary); margin-bottom: 1.5rem;">
+                            READY PLAYER ONE?</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">INPUT YOUR STATS TO GENERATE THE
+                            ULTIMATE CAREER ODYSSEY.</p>
+                    </div>
+                </section>
+
+                <!-- Active State -->
+                <div id="questInterface" class="hidden">
+                    <!-- Hero Metrics -->
+                    <div class="stats-grid">
+                        <section class="stat-item section-card">
+                            <span class="stat-label">BATTLE READINESS</span>
+                            <span class="stat-value" id="readiness">0%</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="readinessBar"></div>
+                            </div>
+                        </section>
+                        <section class="stat-item section-card">
+                            <span class="stat-label">QUESTS REMAINING</span>
+                            <span class="stat-value" id="gapCount" style="color: var(--danger)">0</span>
+                        </section>
+                    </div>
+
+                    <!-- Visual Analytics Container -->
+                    <section class="section-card animate-in" style="margin-bottom: 2rem;">
+                        <h2 class="section-title">BATTLE ANALYTICS</h2>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                            <div style="max-height: 300px;"><canvas id="matchChart"></canvas></div>
+                            <div style="max-height: 300px;"><canvas id="priorityChart"></canvas></div>
+                        </div>
+                    </section>
+
+                    <!-- Skill Inventory -->
+                    <section class="section-card animate-in" style="margin-bottom: 2rem;">
+                        <h2 class="section-title">SKILL INVENTORY</h2>
+                        <div>
+                            <p style="font-size: 0.7rem; color: var(--success); margin-bottom: 1rem;">[ UNLOCKED PERKS ]
+                            </p>
+                            <div id="unlockedSkills" class="skills-list"></div>
+                        </div>
+                        <div style="margin-top: 2rem;">
+                            <p style="font-size: 0.7rem; color: var(--danger); margin-bottom: 1rem;">[ LOCKED ABILITIES
+                                ]</p>
+                            <div id="lockedSkills" class="skills-list"></div>
+                        </div>
+                    </section>
+
+                    <!-- Mastery Path -->
+                    <section class="section-card animate-in">
+                        <h2 class="section-title">PATH TO MASTERY</h2>
+                        <div class="quest-map-container">
+                            <div id="questNodes" class="quest-map"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</body>
+
+</html>
